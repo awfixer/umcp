@@ -13,8 +13,6 @@ Elixir umbrella hosting MCP servers and APIs.
 - `vendor/clerk_elixir` — locally vendored Clerk Elixir SDK, patched with
   upgraded dependencies, layered JWKS verification, OAuth 2.1/PKCE and dynamic
   client registration helpers, and MCP protected-resource helpers.
-- `port/mcprs` — the standalone Rust implementation being ported (reference
-  only).
 
 ## Development
 
