@@ -16,7 +16,7 @@ jobs:
   fly:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: superfly/flyctl-actions/setup-flyctl@master
       - name: Deploy rs MCP container
         run: >-
@@ -31,7 +31,7 @@ jobs:
   fly-ex:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: superfly/flyctl-actions/setup-flyctl@master
       - name: Deploy ex MCP container
         run: >-
@@ -50,7 +50,7 @@ jobs:
       run:
         working-directory: apps/rs/worker
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: latest
@@ -69,7 +69,7 @@ jobs:
       run:
         working-directory: apps/ex/worker
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: latest
