@@ -1,9 +1,0 @@
-target
-.git
-.github
-worker
-scripts
-flake.nix
-flake.lock
-opencode.json
-*.md

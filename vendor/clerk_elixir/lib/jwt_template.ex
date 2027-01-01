@@ -47,7 +47,7 @@ defmodule JWTTemplate do
   The custom signing private key to use when minting JWTs
   """
   def create(params, opts \\ []) do
-    HTTP.post("/v1/jwt_templates", params, opts)
+    HTTP.post("/v1/jwt_templates", params, %{}, opts)
   end
 
   @doc """
@@ -90,7 +90,7 @@ defmodule JWTTemplate do
   The custom signing private key to use when minting JWTs
   """
   def update(id, params, opts \\ []) do
-    HTTP.patch("/v1/jwt_templates/#{id}", params, opts)
+    HTTP.patch("/v1/jwt_templates/#{id}", params, %{}, opts)
   end
 
   @doc """

@@ -21,6 +21,6 @@ defmodule Clerk.ProxyCheck do
   The full URL of the proxy which will forward requests to the Clerk Frontend API for this domain. e.g. https://example.com/__clerk
   """
   def verify(params, opts \\ []) do
-    Clerk.HTTP.post("/v1/proxy_checks", params, opts)
+    Clerk.HTTP.post("/v1/proxy_checks", params, %{}, opts)
   end
 end

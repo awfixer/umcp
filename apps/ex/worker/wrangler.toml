@@ -1,0 +1,11 @@
+name = "umcp-ex-proxy"
+main = "src/index.ts"
+compatibility_date = "2026-12-31"
+workers_dev = false
+
+[vars]
+ORIGIN_URL = "https://api.ex.umcp.app"
+
+[[routes]]
+pattern = "ex.umcp.app"
+custom_domain = true

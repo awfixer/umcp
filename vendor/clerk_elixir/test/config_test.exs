@@ -5,7 +5,7 @@ defmodule Clerk.ConfigTest do
   alias Clerk.Session.FetchingStrategy
 
   defmodule CustomFetchingStrategy do
-    use JokenJwks.DefaultStrategyTemplate
+    use Clerk.Session.FetchingStrategy
   end
 
   test "new/1 builds a config struct with derived http_name" do

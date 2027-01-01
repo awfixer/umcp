@@ -1,0 +1,30 @@
+version: 2
+updates:
+  - package-ecosystem: mix
+    directory: "/"
+    schedule:
+      interval: weekly
+  - package-ecosystem: mix
+    directory: "/vendor/clerk_elixir"
+    schedule:
+      interval: weekly
+  - package-ecosystem: bun
+    directory: "/apps/rs/worker"
+    schedule:
+      interval: weekly
+  - package-ecosystem: bun
+    directory: "/apps/ex/worker"
+    schedule:
+      interval: weekly
+  - package-ecosystem: docker
+    directory: "/apps/rs"
+    schedule:
+      interval: weekly
+  - package-ecosystem: docker
+    directory: "/apps/ex"
+    schedule:
+      interval: weekly
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly

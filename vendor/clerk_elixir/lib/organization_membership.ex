@@ -23,7 +23,7 @@ defmodule Clerk.OrganizationMembership do
   The role that the new member will have in the organization.
   """
   def create(organization_id, params \\ %{}, opts \\ []) do
-    HTTP.post("/v1/organizations/#{organization_id}/memberships", params, opts)
+    HTTP.post("/v1/organizations/#{organization_id}/memberships", params, %{}, opts)
   end
 
   @doc """
@@ -58,7 +58,7 @@ defmodule Clerk.OrganizationMembership do
   The new role of the given membership.
   """
   def update(organization_id, user_id, params \\ %{}, opts \\ []) do
-    HTTP.patch("/v1/organizations/#{organization_id}/memberships/#{user_id}", params, opts)
+    HTTP.patch("/v1/organizations/#{organization_id}/memberships/#{user_id}", params, %{}, opts)
   end
 
   @doc """
@@ -85,6 +85,7 @@ defmodule Clerk.OrganizationMembership do
     HTTP.patch(
       "/v1/organizations/#{organization_id}/memberships/#{user_id}/metadata",
       params,
+      %{},
       opts
     )
   end

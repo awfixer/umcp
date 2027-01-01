@@ -10,7 +10,7 @@ defmodule Clerk.Webhook do
   Create a Svix app and associate it with the current instance
   """
   def create(params, opts \\ []) do
-    HTTP.post("/v1/webhooks/svix", params, opts)
+    HTTP.post("/v1/webhooks/svix", params, %{}, opts)
   end
 
   @doc """
@@ -24,6 +24,6 @@ defmodule Clerk.Webhook do
   Generate a new url for accessing the Svix's management dashboard for that particular instance
   """
   def create_dashboard_url(params, opts \\ []) do
-    HTTP.post("/v1/webhooks/svix_url", params, opts)
+    HTTP.post("/v1/webhooks/svix_url", params, %{}, opts)
   end
 end

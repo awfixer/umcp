@@ -19,6 +19,7 @@ defmodule Clerk.SignInToken do
     HTTP.post(
       "/v1/sign_in_tokens",
       Map.put(params, :user_id, user_id),
+      %{},
       opts
     )
   end
@@ -27,6 +28,6 @@ defmodule Clerk.SignInToken do
   Revokes a pending sign-in token
   """
   def revoke(id, opts \\ []) do
-    HTTP.post("/v1/sign_in_tokens/#{id}/revoke", opts)
+    HTTP.post("/v1/sign_in_tokens/#{id}/revoke", %{}, %{}, opts)
   end
 end

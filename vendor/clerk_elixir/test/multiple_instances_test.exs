@@ -4,15 +4,11 @@ defmodule Clerk.MultipleInstancesTest do
   alias Clerk.Config
 
   defmodule InstanceAFetchingStrategy do
-    use JokenJwks.DefaultStrategyTemplate
-
-    def init_opts(opts), do: Keyword.put(opts, :should_start, false)
+    use Clerk.Session.FetchingStrategy
   end
 
   defmodule InstanceBFetchingStrategy do
-    use JokenJwks.DefaultStrategyTemplate
-
-    def init_opts(opts), do: Keyword.put(opts, :should_start, false)
+    use Clerk.Session.FetchingStrategy
   end
 
   setup do

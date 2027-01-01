@@ -69,7 +69,7 @@ defmodule Clerk.Organization do
   The maximum number of memberships allowed for this organization
   """
   def create(params, opts \\ []) do
-    HTTP.post("/v1/organizations", params, opts)
+    HTTP.post("/v1/organizations", params, %{}, opts)
   end
 
   @doc """
@@ -109,7 +109,7 @@ defmodule Clerk.Organization do
   If true, an admin can delete this organization with the Frontend API.
   """
   def update(id, params, opts \\ []) do
-    HTTP.patch("/v1/organizations/#{id}", params, opts)
+    HTTP.patch("/v1/organizations/#{id}", params, %{}, opts)
   end
 
   @doc """
@@ -133,7 +133,7 @@ defmodule Clerk.Organization do
   Metadata saved on the organization that is only visible to your backend. The new object will be merged with the existing value.
   """
   def update_metadata(id, params, opts \\ []) do
-    HTTP.patch("/v1/organizations/#{id}/metadata", params, opts)
+    HTTP.patch("/v1/organizations/#{id}/metadata", params, %{}, opts)
   end
 
   @doc """

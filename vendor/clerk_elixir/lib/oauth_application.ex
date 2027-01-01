@@ -47,7 +47,7 @@ defmodule Clerk.OAuthApplication do
   If true, this client is public and cannot securely store a client secret. Only the authorization code flow with proof key for code exchange (PKCE) may be used. Public clients cannot be updated to be confidential clients, and vice versa.
   """
   def create(params, opts \\ []) do
-    HTTP.post("/v1/oauth_applications", params, opts)
+    HTTP.post("/v1/oauth_applications", params, %{}, opts)
   end
 
   @doc """
@@ -76,7 +76,7 @@ defmodule Clerk.OAuthApplication do
   Define the allowed scopes for the new OAuth applications that dictate the user payload of the OAuth user info endpoint. Available scopes are profile, email, public_metadata, private_metadata. Provide the requested scopes as a string, separated by spaces.
   """
   def update(id, params, opts \\ []) do
-    HTTP.patch("/v1/oauth_applications/#{id}", params, opts)
+    HTTP.patch("/v1/oauth_applications/#{id}", params, %{}, opts)
   end
 
   @doc """
@@ -90,6 +90,6 @@ defmodule Clerk.OAuthApplication do
   Rotates the OAuth application's client secret. When the client secret is rotated, make sure to update it in authorized OAuth clients.
   """
   def rotate_secret(id, opts \\ []) do
-    HTTP.post("/v1/oauth_applications/#{id}/rotate_secret", %{}, opts)
+    HTTP.post("/v1/oauth_applications/#{id}/rotate_secret", %{}, %{}, opts)
   end
 end

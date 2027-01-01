@@ -1,0 +1,37 @@
+app = "umcp-rs"
+primary_region = "iad"
+
+# Build from the umbrella repository root:
+#   flyctl deploy --config apps/rs/fly.toml --dockerfile apps/rs/Dockerfile
+# or from this directory with a checkout at the repository root as context.
+
+[build]
+dockerfile = "Dockerfile"
+
+[env]
+RS_HTTP_PORT = "3000"
+RS_HOST = "0.0.0.0"
+RS_RESOURCE_URL = "https://rs.umcp.app/mcp"
+
+[http_service]
+internal_port = 3000
+force_https = true
+auto_stop_machines = "off"
+auto_start_machines = true
+min_machines_running = 1
+
+[http_service.concurrency]
+type = "requests"
+soft_limit = 100
+hard_limit = 200
+
+[[http_service.checks]]
+interval = "30s"
+timeout = "5s"
+grace_period = "10s"
+method = "GET"
+path = "/healthz"
+
+[[vm]]
+size = "shared-cpu-1x"
+memory = "256mb"

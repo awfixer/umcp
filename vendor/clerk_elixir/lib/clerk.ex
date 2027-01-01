@@ -73,13 +73,17 @@ defmodule Clerk do
         name: config.fetching_strategy,
         first_fetch_sync: true,
         retries: 3,
-        jwks_url: "https://#{config.domain}/.well-known/jwks.json"
+        jwks_url: "#{Config.frontend_api_url(config)}/.well-known/jwks.json",
+        http_name: config.http_name,
+        config: config
       ]
       |> maybe_put(:should_start, config.should_start)
 
+    # The Finch pool must start before the JWKS fetching strategy, which uses it
+    # when `first_fetch_sync` is enabled.
     children = [
-      {config.fetching_strategy, strategy_opts},
-      {Finch, name: config.http_name}
+      {Finch, name: config.http_name},
+      {config.fetching_strategy, strategy_opts}
     ]
 
     Supervisor.init(children, strategy: :one_for_one)

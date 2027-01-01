@@ -22,7 +22,7 @@ defmodule Clerk.RedirectURL do
   The full url value prefixed with https:// or a custom scheme e.g. "https://my-app.com/oauth-callback" or "my-app://oauth-callback"
   """
   def create(params, opts \\ []) do
-    HTTP.post("/v1/redirect_urls", params, opts)
+    HTTP.post("/v1/redirect_urls", params, %{}, opts)
   end
 
   @doc """

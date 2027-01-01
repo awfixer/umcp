@@ -1,0 +1,13 @@
+# Build context is the umbrella repository root.
+_build
+deps
+.git
+.github
+port
+target
+apps/rs/worker/node_modules
+apps/rs/worker/.wrangler
+apps/ex/worker/node_modules
+apps/ex/worker/.wrangler
+*.ez
+erl_crash.dump

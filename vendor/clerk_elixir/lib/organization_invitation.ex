@@ -48,7 +48,7 @@ defmodule Clerk.OrganizationInvitation do
   Optional URL that the invitee will be redirected to once they accept the invitation by clicking the join link in the invitation email.
   """
   def create(organization_id, params \\ %{}, opts \\ []) do
-    HTTP.post("/v1/organizations/#{organization_id}/invitations", params, opts)
+    HTTP.post("/v1/organizations/#{organization_id}/invitations", params, %{}, opts)
   end
 
   @doc """
@@ -109,7 +109,7 @@ defmodule Clerk.OrganizationInvitation do
   Optional URL that the invitee will be redirected to once they accept the invitation by clicking the join link in the invitation email.
   """
   def create_bulk(organization_id, params \\ %{}, opts \\ []) do
-    HTTP.post("/v1/organizations/#{organization_id}/invitations/bulk", params, opts)
+    HTTP.post("/v1/organizations/#{organization_id}/invitations/bulk", params, %{}, opts)
   end
 
   @doc """
@@ -134,6 +134,7 @@ defmodule Clerk.OrganizationInvitation do
     HTTP.post(
       "/v1/organizations/#{organization_id}/invitations/#{invitation_id}/revoke",
       params,
+      %{},
       opts
     )
   end

@@ -50,7 +50,7 @@ defmodule Clerk.SAMLConnection do
   The X.509 certificate as provided by the IdP
   """
   def create(params, opts \\ []) do
-    HTTP.post("/v1/saml_connections", params, opts)
+    HTTP.post("/v1/saml_connections", params, %{}, opts)
   end
 
   @doc """
@@ -94,7 +94,7 @@ defmodule Clerk.SAMLConnection do
   Controls whether to update the user's attributes in each sign-in
   """
   def update(id, params, opts \\ []) do
-    HTTP.patch("/v1/saml_connections/#{id}", params, opts)
+    HTTP.patch("/v1/saml_connections/#{id}", params, %{}, opts)
   end
 
   @doc """

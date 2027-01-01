@@ -30,7 +30,7 @@ defmodule Clerk.PhoneNumber do
 
   """
   def create(params, opts \\ []) do
-    HTTP.post("/v1/phone_numbers", params, opts)
+    HTTP.post("/v1/phone_numbers", params, %{}, opts)
   end
 
   @doc """
@@ -60,6 +60,6 @@ defmodule Clerk.PhoneNumber do
   Set this phone number as the primary phone number for the user.
   """
   def update(id, params, opts \\ []) do
-    HTTP.patch("/v1/phone_numbers/#{id}", params, opts)
+    HTTP.patch("/v1/phone_numbers/#{id}", params, %{}, opts)
   end
 end

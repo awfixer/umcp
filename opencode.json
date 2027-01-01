@@ -12,6 +12,10 @@
       "mcprs": {
         "type": "remote",
         "url": "https://rs.umcp.app/mcp"
+      },
+      "ex": {
+        "type": "remote",
+        "url": "https://ex.umcp.app/mcp"
       }
     }
   }
