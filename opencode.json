@@ -1,0 +1,18 @@
+{
+  "mcp": {
+    "servers": {
+      "cloudflare": {
+        "type": "remote",
+        "url": "https://mcp.cloudflare.com/mcp"
+      },
+      "clerk": {
+        "type": "remote",
+        "url": "https://mcp.clerk.com/mcp"
+      },
+      "mcprs": {
+        "type": "remote",
+        "url": "https://rs.umcp.app/mcp"
+      }
+    }
+  }
+}

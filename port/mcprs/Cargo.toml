@@ -1,0 +1,130 @@
+[workspace]
+resolver = "3"
+members = ["."]
+
+[package]
+name = "mcprs"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.101"
+description = "Model Context Protocol server for crates.io and docs.rs"
+license = "MIT"
+repository = "https://github.com/awfixer/mcprs"
+readme = "README.md"
+keywords = ["mcp", "crates-io", "docs-rs", "ai", "llm"]
+categories = ["development-tools", "api-bindings", "command-line-utilities"]
+
+[package.metadata.docs.rs]
+all-features = true
+
+[lints]
+workspace = true
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_docs = "deny"
+missing_debug_implementations = "deny"
+unreachable_pub = "deny"
+unused_qualifications = "deny"
+unused_lifetimes = "deny"
+single_use_lifetimes = "deny"
+explicit_outlives_requirements = "deny"
+trivial_casts = "deny"
+trivial_numeric_casts = "deny"
+let_underscore_drop = "deny"
+non_ascii_idents = "deny"
+noop_method_call = "deny"
+unused_import_braces = "deny"
+unused_macro_rules = "deny"
+variant_size_differences = "deny"
+rust_2018_idioms = { level = "deny", priority = -1 }
+
+[workspace.lints.clippy]
+all = { level = "deny", priority = -1 }
+pedantic = { level = "deny", priority = -1 }
+nursery = { level = "deny", priority = -1 }
+cargo = { level = "deny", priority = -1 }
+# Duplicate transitive versions come from the crates.io/rmcp dependency tree.
+multiple_crate_versions = "allow"
+# Additional restriction lints that catch common correctness and robustness bugs.
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+todo = "deny"
+unimplemented = "deny"
+dbg_macro = "deny"
+print_stdout = "deny"
+print_stderr = "deny"
+indexing_slicing = "deny"
+arithmetic_side_effects = "deny"
+as_conversions = "deny"
+cast_possible_truncation = "deny"
+cast_sign_loss = "deny"
+cast_possible_wrap = "deny"
+cast_lossless = "deny"
+cast_precision_loss = "deny"
+missing_errors_doc = "deny"
+missing_panics_doc = "deny"
+must_use_candidate = "deny"
+semicolon_if_nothing_returned = "deny"
+str_to_string = "deny"
+wildcard_imports = "deny"
+exit = "deny"
+mem_forget = "deny"
+float_arithmetic = "deny"
+lossy_float_literal = "deny"
+pattern_type_mismatch = "deny"
+renamed_function_params = "deny"
+std_instead_of_alloc = "deny"
+std_instead_of_core = "deny"
+verbose_file_reads = "deny"
+
+[profile.dev]
+overflow-checks = true
+debug-assertions = true
+
+[profile.test]
+overflow-checks = true
+debug-assertions = true
+
+[profile.release]
+overflow-checks = true
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = "symbols"
+
+[dependencies]
+anyhow = "1.0.105"
+axum = "0.8.9"
+clap = { version = "4.6.10", features = ["derive"] }
+ipnet = "2.12.3"
+reqwest = { version = "0.13.6", default-features = false, features = [
+    "charset",
+    "http2",
+    "json",
+    "rustls",
+] }
+rmcp = { version = "3.17.1", default-features = false, features = [
+    "base64",
+    "macros",
+    "schemars",
+    "server",
+    "transport-io",
+    "transport-streamable-http-server",
+] }
+schemars = "1.2.3"
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.158"
+thiserror = "2.0.28"
+tokio = { version = "1.55.1", features = [
+    "io-std",
+    "macros",
+    "net",
+    "rt-multi-thread",
+] }
+tracing = "0.1.45"
+tracing-subscriber = { version = "0.3.24", features = ["env-filter", "fmt"] }
+
+[dev-dependencies]
+tower = { version = "0.5.3", features = ["util"] }

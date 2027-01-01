@@ -1,0 +1,13 @@
+# Clippy configuration for the strict workspace lints in Cargo.toml.
+msrv = "1.101.0"
+avoid-breaking-exported-api = true
+allow-unwrap-in-tests = true
+allow-expect-in-tests = true
+allow-panic-in-tests = true
+allow-indexing-slicing-in-tests = true
+allow-print-in-tests = true
+disallowed-methods = [
+    { path = "std::process::exit", reason = "return an error from main instead of exiting directly" },
+    { path = "std::env::set_var", reason = "mutating the process environment is unsafe in multithreaded programs" },
+    { path = "std::env::remove_var", reason = "mutating the process environment is unsafe in multithreaded programs" },
+]

@@ -1,0 +1,12 @@
+[build]
+# Build and lint only what is in this workspace.
+target-dir = "target"
+
+[alias]
+# Cargo aliases cannot shadow built-in commands, so use explicit ci-* names.
+ci-check = "check --workspace --all-targets --all-features --locked"
+ci-clippy = "clippy --workspace --all-targets --all-features --locked -- -D warnings"
+ci-test = "test --workspace --all-targets --all-features --locked"
+ci-doc = "doc --workspace --all-features --no-deps --locked"
+ci-doctest = "test --workspace --doc --all-features --locked"
+ci-fmt = "fmt --all -- --check"
